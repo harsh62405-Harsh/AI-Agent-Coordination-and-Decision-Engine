@@ -1,6 +1,6 @@
 """
-Milestone 1 - Basic Testing Interface
---------------------------------------
+Milestone 1 + 2 - Basic Testing Interface
+--------------------------------------------
 Run this file to test the agent pipeline from the command line.
 
 Usage:
@@ -12,9 +12,11 @@ from orchestrator import Orchestrator
 
 def main():
     print("=" * 60)
-    print("AI Agent Coordination & Decision Engine - Milestone 1 Demo")
+    print("AI Agent Coordination & Decision Engine - Milestone 1+2 Demo")
     print("=" * 60)
-    print("Type your request below (or 'exit' to quit).\n")
+    print("Type your request below (or 'exit' to quit).")
+    print("Tip: try asking about customer C001, inventory of 'inverter',")
+    print("ROI on an investment, or sending a notification.\n")
 
     orchestrator = Orchestrator()
 
@@ -33,6 +35,9 @@ def main():
 
         print("\n--- Research Agent Output ---")
         print(result["research"])
+
+        print("\n--- Execution Agent Output (tools used) ---")
+        print(result["execution_result"])
 
         print("\n--- Final Response ---")
         print(result["final_response"])

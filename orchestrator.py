@@ -1,12 +1,18 @@
 """
-Milestone 1 - Interaction Workflow
-----------------------------------
-A simple orchestrator that runs the Planner -> Research -> Response agents
-in sequence, passing each agent's output as input to the next. This is the
-basic "interaction workflow" required for Milestone 1.
+Milestone 1 + 2 - Interaction Workflow
+---------------------------------------
+An orchestrator that runs the agent pipeline in sequence:
+
+    Planner -> Research -> Execution (tools) -> Response
+
+Each agent's output feeds into the next. The Execution Agent (Milestone 2)
+is what lets the system actually DO things (look up a customer, check
+inventory, calculate ROI, send a notification) instead of only talking
+about them.
 """
 
 from agents import PlannerAgent, ResearchAgent, ResponseAgent, get_llm
+from execution_agent import ExecutionAgent
 
 
 class Orchestrator:
@@ -15,6 +21,7 @@ class Orchestrator:
         llm = get_llm()
         self.planner = PlannerAgent(llm)
         self.research = ResearchAgent(llm)
+        self.execution = ExecutionAgent(llm)
         self.response = ResponseAgent(llm)
 
     def run(self, user_request: str) -> dict:
@@ -25,13 +32,18 @@ class Orchestrator:
         """
         plan = self.planner.run(user_request=user_request)
         research = self.research.run(plan=plan)
+        execution_result = self.execution.run(plan=plan, research=research)
         final_response = self.response.run(
-            user_request=user_request, plan=plan, research=research
+            user_request=user_request,
+            plan=plan,
+            research=research,
+            execution_result=execution_result,
         )
 
         return {
             "user_request": user_request,
             "plan": plan,
             "research": research,
+            "execution_result": execution_result,
             "final_response": final_response,
         }
